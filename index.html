@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DK & MT 10A2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #050505;
+            color: #00f3ff;
+            font-family: 'JetBrains Mono', monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            border: 1px solid #1a1a1a;
+            padding: 30px;
+            background: #0a0a0a;
+            width: 450px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .names {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #444;
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #111;
+            padding-bottom: 15px;
+        }
+        input, select {
+            background: #000;
+            border: 1px solid #222;
+            color: #00f3ff;
+            font-size: 12px;
+            padding: 8px;
+            width: 100%;
+            outline: none;
+            text-align: center;
+        }
+        input:focus { border-color: #00f3ff; }
+        .btn {
+            border: 1px solid #00f3ff;
+            background: transparent;
+            color: #00f3ff;
+            padding: 10px;
+            width: 100%;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #00f3ff; color: #000; }
+        .label { font-size: 9px; color: #666; margin-bottom: 4px; text-transform: uppercase; }
+        #res { margin-top: 20px; text-align: center; border-top: 1px solid #111; padding-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="names">NGUYỄN MINH TRÍ - TRẦN ĐẶNG KHÔI | 10A2</div>
+        
+        <div class="grid grid-cols-4 gap-3 mb-5">
+            <div><p class="label">Toán</p><input type="number" id="m1" step="0.1"></div>
+            <div><p class="label">Lý</p><input type="number" id="m2" step="0.1"></div>
+            <div><p class="label">Hóa</p><input type="number" id="m3" step="0.1"></div>
+            <div><p class="label">Sinh</p><input type="number" id="m4" step="0.1"></div>
+            <div><p class="label">Văn</p><input type="number" id="m5" step="0.1"></div>
+            <div><p class="label">Sử</p><input type="number" id="m6" step="0.1"></div>
+            <div><p class="label">Địa</p><input type="number" id="m7" step="0.1"></div>
+            <div><p class="label">Anh</p><input type="number" id="m8" step="0.1"></div>
+        </div>
+
+        <p class="label">Định hướng</p>
+        <select id="sel">
+            <option value="1">Kỹ thuật - Công nghệ</option>
+            <option value="2">Kinh tế - Tài chính</option>
+            <option value="3">Xã hội - Ngôn ngữ</option>
+            <option value="4">Y dược - Sinh học</option>
+        </select>
+
+        <button class="btn" onclick="run()">Phân tích</button>
+
+        <div id="res" class="hidden">
+            <p class="label" style="color:#00f3ff">Kết quả dự đoán:</p>
+            <div id="out" class="text-white font-bold text-sm uppercase mt-1"></div>
+        </div>
+    </div>
+
+    <script>
+        const data = [
+            {f:[9,9,9,7,5,4,4,7,1], l:"Khối Tự nhiên (A00)"},
+            {f:[7,5,5,5,8,9,9,7,3], l:"Khối Xã hội (C00)"},
+            {f:[8,6,6,5,8,6,6,9,2], l:"Khối Kinh tế (D01)"},
+            {f:[8,7,9,9,6,5,5,7,4], l:"Khối Y Dược (B00)"},
+            {f:[9,8,7,6,7,5,5,9,1], l:"Khối Kỹ thuật (A01)"}
+        ];
+
+        function run() {
+            const get = (id) => parseFloat(document.getElementById(id).value) || 0;
+            const input = [get('m1'),get('m2'),get('m3'),get('m4'),get('m5'),get('m6'),get('m7'),get('m8'),parseInt(document.getElementById('sel').value)];
+            
+            const dist = data.map(item => ({
+                d: Math.sqrt(item.f.reduce((a,v,i) => a + Math.pow(v-input[i],2), 0)),
+                label: item.l
+            })).sort((a,b) => a.d - b.d);
+
+            document.getElementById('res').classList.remove('hidden');
+            document.getElementById('out').innerText = dist[0].label;
+        }
+    </script>
+</body>
+</html>
